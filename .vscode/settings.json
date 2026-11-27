@@ -1,6 +1,7 @@
 {
     "editor.formatOnSave": true,
     "editor.wordWrap": "on",
+    "latex-workshop.formatting.latex": "latexindent",
     "latex-workshop.latex.outDir": "./out",
     "latex-workshop.view.pdf.viewer": "tab",
     "latex-workshop.docker.enabled": true,

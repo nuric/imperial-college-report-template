@@ -1,24 +1,215 @@
-\documentclass{article}
+% Modern PDF metadata & tagging for accessibility (requires TeX Live 2024+)
+\DocumentMetadata{
+    lang=en-GB,
+    pdfstandard=ua-2,
+    tagging=on
+}
 
-% Language setting
-% Replace `english' with e.g. `spanish' to change the document language
-\usepackage[english]{babel}
+\documentclass[11pt,a4paper]{article}
 
-% Set page size and margins
-\usepackage[a4paper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+% Encoding, language, and page layout
+\usepackage[T1]{fontenc}
+\usepackage[british]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
 
-\title{Your Paper}
-\author{You}
+% Modern typography
+\usepackage{libertinus}
+\usepackage{microtype}
+\usepackage{parskip}
+
+% Colours (Imperial College London primary navy)
+\usepackage{xcolor}
+\definecolor{ImperialNavy}{HTML}{003E74}
+
+% Figures, tables, and code listings
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{minted}
+\usepackage{csquotes}
+\setminted{
+    fontsize=\small,
+    breaklines=true,
+    frame=lines,
+    framesep=2mm
+}
+
+% Bibliography (Harvard / author-year style using biblatex + biber)
+\usepackage[
+    backend=biber,
+    style=authoryear,
+    maxcitenames=2,
+    maxbibnames=6,
+    giveninits=true,
+    uniquename=init,
+    doi=true,
+    url=true
+]{biblatex}
+\addbibresource{references.bib}
+
+% Hyperlinks and intelligent cross-referencing (load hyperref before cleveref)
+\usepackage[
+    colorlinks=true,
+    linkcolor=ImperialNavy,
+    citecolor=ImperialNavy,
+    urlcolor=ImperialNavy,
+    bookmarksnumbered=true,
+    pdfusetitle
+]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+% Document metadata (used on the title page and in PDF metadata)
+\title{A Clean and Modern Project Report Template}
+\author{Your Name}
+\date{\today}
 
 \begin{document}
-\maketitle
 
+%-------------------------------------------------------------------------------
+% PAGE 1: TITLE PAGE
+%-------------------------------------------------------------------------------
+\pagenumbering{Alph}
+\input{title/title.tex}
+
+%-------------------------------------------------------------------------------
+% PAGE 2: ABSTRACT, ACKNOWLEDGEMENTS, AND DECLARATION OF ORIGINALITY
+%-------------------------------------------------------------------------------
+\pagenumbering{roman}
 \begin{abstract}
-    Your abstract.
+    Write a concise summary of your project (typically 150--250 words). State the problem you addressed, the approach you took, your key results, and your main conclusions.
 \end{abstract}
 
-\section{Introduction}
+\section*{Acknowledgements}
+I would like to thank my supervisor, Prof.\ Lily Smith, for their guidance and support throughout this project.
 
-This is the beginning.
+\section*{Declaration of Originality}
+I hereby declare that this report is my own original work, and that all sources, ideas, and code from others have been properly acknowledged and cited.
+
+\newpage
+\pagenumbering{arabic}
+
+%-------------------------------------------------------------------------------
+% MAIN REPORT
+%-------------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:introduction}
+
+This template provides a clean, modern starting point for your project report. It uses standard \LaTeX{} packages with sensible defaults, so it compiles reliably on Overleaf, in college labs, and locally via Docker or a standard \TeX{} Live installation.
+
+Rather than leaving you with empty placeholder sections, the rest of this document serves as a brief living guide demonstrating best practices for citations (\cref{sec:background}), code listings (\cref{sec:methodology}), figures and tables (\cref{sec:evaluation}), and accessible PDF output (\cref{sec:conclusion}).
+
+\section{Background}
+\label{sec:background}
+
+When writing academic prose with \texttt{biblatex} in Harvard style, distinguish between parenthetical and in-text citations:
+\begin{itemize}
+    \item Use \verb|\parencite{key}| when the citation supports a claim at the end of a clause, e.g., deep learning has transformed representation learning \parencite{lecun2015deep}.
+    \item Use \verb|\textcite{key}| when the authors are the subject of the sentence, e.g., \textcite{vaswani2017attention} introduced the Transformer architecture based entirely on attention mechanisms.
+    \item You can also cite multiple works together \parencite{knuth1984texbook,hunter2007matplotlib}.
+\end{itemize}
+
+\section{Methodology}
+\label{sec:methodology}
+
+For consistent cross-references, use \verb|\cref{label}|, or \verb|\Cref{label}| at the start of a sentence. For example, this is \cref{sec:methodology}, which follows \cref{sec:background}.
+
+\Cref{lst:training} demonstrates how to include syntax-highlighted Python code using \texttt{minted}. Wrapping the \texttt{minted} block in a \texttt{listing} environment provides a caption and a label for cross-referencing.
+
+\begin{listing}[htbp]
+    \caption{Example Python training loop formatted with \texttt{minted}.}
+    \label{lst:training}
+    \begin{minted}{python}
+def train_epoch(model, dataloader, optimiser, loss_fn):
+    """Run one training epoch and return the mean loss."""
+    model.train()
+    total_loss = 0.0
+    for inputs, targets in dataloader:
+        optimiser.zero_grad()
+        predictions = model(inputs)
+        loss = loss_fn(predictions, targets)
+        loss.backward()
+        optimiser.step()
+        total_loss += loss.item()
+    return total_loss / len(dataloader)
+    \end{minted}
+\end{listing}
+
+\section{Evaluation}
+\label{sec:evaluation}
+
+\subsection{Side-by-Side Figures}
+\label{sec:figures}
+
+Export plots as vector PDFs (for example, using \texttt{bbox\_inches="tight"} in Matplotlib) so they remain crisp at any zoom level. Always provide a descriptive \texttt{alt=\{...\}} attribute on \verb|\includegraphics| so screen readers can describe your figures.
+
+\Cref{fig:results} shows how to place two plots side by side using \texttt{subcaption}. You can refer to the combined figure (\cref{fig:results}) or to individual panels such as \cref{fig:loss} and \cref{fig:latency}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[
+            width=\textwidth,
+            alt={Line plot showing training and validation cross-entropy loss decreasing over 25 epochs.}
+        ]{figures/training_loss.pdf}
+        \caption{Training and validation loss.}
+        \label{fig:loss}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[
+            width=\textwidth,
+            alt={Bar chart comparing median latency in milliseconds between baseline and proposed methods across small, medium, and large workloads.}
+        ]{figures/latency_comparison.pdf}
+        \caption{Median latency across workloads.}
+        \label{fig:latency}
+    \end{subfigure}
+    \caption{Example side-by-side evaluation plots generated as tight-cropped vector PDFs.}
+    \label{fig:results}
+\end{figure}
+
+\subsection{Tables}
+\label{sec:tables}
+
+Use \texttt{booktabs} (\verb|\toprule|, \verb|\midrule|, and \verb|\bottomrule|) for clean, readable tables, and avoid vertical lines. Place table captions above the table, as shown in \cref{tab:benchmarks}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparison of baseline and proposed approaches across workloads.}
+    \label{tab:benchmarks}
+    \begin{tabular}{lrrr}
+        \toprule
+        Workload & Baseline (ms) & Proposed (ms) & Speedup      \\
+        \midrule
+        Small    & 14.2          & 8.4           & $1.69\times$ \\
+        Medium   & 38.5          & 21.1          & $1.82\times$ \\
+        Large    & 94.0          & 49.3          & $1.91\times$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Summarise your findings, reflect on limitations, and outline future work. Supplementary material that would disrupt the main flow—such as full hyperparameter tables or extended derivations—can be placed in \cref{app:setup}. Before submitting, verify that all figures have meaningful \texttt{alt} text, all references compile cleanly without \texttt{?} placeholders, and the generated PDF passes any department formatting checks.
+
+%-------------------------------------------------------------------------------
+% REFERENCES
+%-------------------------------------------------------------------------------
+\newpage
+\printbibliography[title={References}]
+
+%-------------------------------------------------------------------------------
+% APPENDICES
+%-------------------------------------------------------------------------------
+\newpage
+\appendix
+
+\section{Experimental Setup}
+\label{app:setup}
+
+Use appendices for supplementary material such as hardware specifications, hyperparameter grids, or ethics checklists. Because \verb|\appendix| switches section numbering to letters, \verb|\cref{app:setup}| automatically renders as \cref{app:setup}.
 
 \end{document}
