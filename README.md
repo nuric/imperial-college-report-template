@@ -1,41 +1,54 @@
-# vscode-latex-docker-template
+# Imperial College Project Report Template
 
 [![Compile LaTeX](https://github.com/nuric/vscode-latex-docker-template/actions/workflows/compile-latex.yml/badge.svg)](https://github.com/nuric/vscode-latex-docker-template/actions/workflows/compile-latex.yml)
 
-Update 2026-11-16: Updated workflow action versions and confirmed things are still cooking.
+A clean, modern LaTeX template for student project reports. It uses standard `pdflatex` and `biber` defaults so it works out of the box in VS Code (with Docker), on Overleaf, in college labs, or on GitHub Actions.
 
-Update 2025-01-29: Confirming that this template is still working with the latest versions and default Github Codespaces.
+## Features
 
-A minimal VS Code LaTex template using Docker containers to compile. It contains the configuration to get VS Code up and running for LaTex with Docker. Some of the configured features include:
+- **Clean Structure**:
+  - **Page 1**: Customisable title page ([title/title.tex](title/title.tex)) using `\title`, `\author`, and `\date`, with the Imperial College London logo ([title/logo.pdf](title/logo.pdf)).
+  - **Page 2**: Abstract, Acknowledgements, and Declaration of Originality.
+  - **Main Report**: Standard sections (`Introduction`, `Background`, `Methodology`, `Evaluation`, `Conclusion`), `References` on a new page, and an example `Appendix`.
+- **Modern LaTeX Stack**:
+  - **Typography**: `libertinus`, `microtype`, `csquotes`, and `parskip`.
+  - **Citations**: `biblatex` with `biber` configured for Harvard (`authoryear`) referencing ([references.bib](references.bib)), demonstrating both `\parencite` and `\textcite`.
+  - **Cross-Referencing**: `hyperref` (using Imperial Navy `#003E74`) and `cleveref` (`capitalise,noabbrev`).
+  - **Figures, Tables & Code**: Side-by-side figures with `subcaption`, clean tables with `booktabs`, and syntax-highlighted code listings with `minted`.
+  - **Accessibility**: Tagged PDF metadata (`\DocumentMetadata{lang=en-GB, pdfstandard=ua-2, tagging=on}`) and `alt` text examples on all figures.
+- **Built-in Living Documentation**: Compiling [main.tex](main.tex) produces a short example report demonstrating each feature.
+- **Reproducible Tooling**:
+  - VS Code + [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop) configured to compile and format (`latexindent`) inside `ghcr.io/xu-cheng/texlive-full`.
+  - Spell checking (`en-GB`) via [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker).
+  - GitHub Actions workflow ([.github/workflows/compile-latex.yml](.github/workflows/compile-latex.yml)) to compile on push and upload `main.pdf` as an artifact.
 
-- GitHub Action to compile on push and have the PDF ready as an artifact.
-- Install the essential extensions using `.vscode/extensions.json` for LaTex and spell checking.
-- Adjust settings of LaTex to utilise a Docker container for compiling the project.
-- Uses the same Docker container locally and for CI to ensure consistency.
-- Format and compile on file save.
-- Invert PDF colours using the extension settings, `.vscode/settings.json`.
+## Repository Structure
 
-The main motivation behind this setup is the extremely tedious and unhelpful native LaTex installation process. Using a Docker container to wrap `pdflatex` and more allows for a cleaner and more reproducible workspace.
+```text
+.
+├── main.tex              # Entry point and report content
+├── references.bib        # BibLaTeX bibliography database
+├── title/
+│   ├── title.tex         # Title page layout (update degree, department, supervisors)
+│   └── logo.pdf          # Imperial College London logo
+├── figures/              # Vector PDF figures (e.g., matplotlib tight-cropped PDFs)
+├── .vscode/              # VS Code extensions and LaTeX Workshop Docker settings
+└── .github/workflows/    # CI workflow to build the PDF on push
+```
 
-## Getting started
+## Getting Started
 
-Use the "Use this template" button to create a new repository with this template. Clone the repository and open it in VS Code. The first time you open the project, you will be prompted to install the recommended extensions. Click "Install All" to install them.
+### Option 1: VS Code with Docker (Recommended)
 
-To compile the latex project:
+1. Click **Use this template** on GitHub (or clone the repository) and open the folder in VS Code.
+2. When prompted, click **Install All** to install the recommended extensions ([.vscode/extensions.json](.vscode/extensions.json)).
+3. Open [main.tex](main.tex), open the **TEX** sidebar in VS Code, and click **Build LaTeX project** (or save a file to trigger build/format).
+4. Click **View LaTeX PDF** to preview the generated PDF in `out/main.pdf`.
 
-1. Open the [main.tex](main.tex) file and find TEX extension in the left sidebar. It appears only when you have the LaTex Workshop extension installed and have a Tex file open.
-2. Click the "Build LaTeX project" button to compile the project. The PDF will be generated using the Docker container.
-3. After the compilation, click the "View LaTeX PDF" option button to view the generated PDF!
+### Option 2: Overleaf or Local TeX Live
 
-When you push, the same compilation process will be run on GitHub Actions. The PDF will be available as an artifact in the actions tab.
+Upload the repository files (or copy `main.tex`, `references.bib`, `title/`, and `figures/`) into Overleaf or compile locally with a modern TeX Live distribution (`pdflatex` + `biber`).
 
-## Contributing
+### Figures & Plots
 
-The objective is to keep this template as minimal as possible. For issues, suggestions, or improvements, please open an issue or a pull request.
-
-## Built using
-
-- [latex-docker](https://github.com/xu-cheng/latex-docker) is the Docker container that provides a full LaTex environment
-- [latex-action](https://github.com/xu-cheng/latex-action) for the GitHub Action that compiles the project using the Docker container above
-- [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop) LaTex extension for VS Code
-- [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker) for checking all spelling in the project
+Place figures in `figures/` as vector PDFs whenever possible (for example, using `fig.savefig("figures/my_plot.pdf", bbox_inches="tight")` in Matplotlib) and include descriptive `alt={...}` text in `\includegraphics`.
