@@ -14,8 +14,12 @@
 
 % Modern typography
 \usepackage{libertinus}
+\usepackage[scale=0.85]{FiraMono}
 \usepackage{microtype}
 \usepackage{parskip}
+
+% Mathematics
+\usepackage{amsmath,amssymb}
 
 % Colours (Imperial College London primary navy)
 \usepackage{xcolor}
@@ -130,6 +134,8 @@ When writing academic prose with \texttt{biblatex} in Harvard style, distinguish
     \item You can also cite multiple works together \parencite{knuth1984texbook,hunter2007matplotlib}.
 \end{itemize}
 
+When adding entries to \texttt{references.bib}, always include the \texttt{doi} field where available, and cite the peer-reviewed published version (journal article or conference proceedings) rather than a preprint (such as arXiv) whenever a published version exists.
+
 \section{Methodology}
 \label{sec:methodology}
 
@@ -155,6 +161,22 @@ def train_epoch(model, dataloader, optimiser, loss_fn):
     return total_loss / len(dataloader)
     \end{minted}
 \end{listing}
+
+\subsection{Equations}
+\label{sec:equations}
+
+Use the \texttt{equation} environment for single numbered equations like \cref{eq:loss}, and \texttt{align} from \texttt{amsmath} for multi-line derivations \cref{eq:grad,eq:update}. Note that \texttt{cleveref} automatically formats equation references with parentheses.
+
+\begin{equation}
+    \label{eq:loss}
+    \mathcal{L}(\theta) = \frac{1}{N} \sum_{i=1}^{N} \ell\bigl(f_\theta(\mathbf{x}_i), y_i\bigr)
+\end{equation}
+
+For multi-step derivations, align on the \verb|&| marker and use \verb|\nonumber| on intermediate steps that do not need a number:
+\begin{align}
+    \mathbf{g}_t & = \nabla_\theta \mathcal{L}(\theta_t) \label{eq:grad} \\
+    \theta_{t+1} & = \theta_t - \eta \mathbf{g}_t \label{eq:update}
+\end{align}
 
 \section{Evaluation}
 \label{sec:evaluation}
