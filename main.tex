@@ -90,7 +90,8 @@
 %-------------------------------------------------------------------------------
 \pagenumbering{roman}
 \begin{abstract}
-    Write a concise summary of your project (typically 150--250 words). State the problem you addressed, the approach you took, your key results, and your main conclusions.
+    Write a concise summary of your project (typically 200-300 words). State the problem you addressed, the approach you took, your key results, and your main conclusions.
+    The abstract should work independently of the introduction chapter.
 \end{abstract}
 
 \vfill
@@ -103,12 +104,15 @@
 
 \begin{frontmatter}{Declaration of Originality}
     I hereby declare that this report is my own original work, and that all sources, ideas, and code from others have been properly acknowledged and cited.
+
+    \textbf{Repository:} \url{https://github.com/nuric/imperial-college-report-template}
 \end{frontmatter}
 
 %-------------------------------------------------------------------------------
 % PAGE 3: TABLE OF CONTENTS
 %-------------------------------------------------------------------------------
 \newpage
+\setcounter{tocdepth}{1}
 \tableofcontents
 
 \newpage
@@ -120,7 +124,7 @@
 \section{Introduction}
 \label{sec:introduction}
 
-This template provides a clean, modern starting point for your project report. It uses standard \LaTeX{} packages with sensible defaults, so it compiles reliably on Overleaf, in college labs, and locally via Docker or a standard \TeX{} Live installation.
+This template provides a clean, modern starting point for your project report. It uses standard \LaTeX{} packages with sensible defaults, so it compiles reliably on Overleaf, in department labs, and locally via Docker or a standard \TeX{} Live installation.
 
 Rather than leaving you with empty placeholder sections, the rest of this document serves as a brief living guide demonstrating best practices for citations (\cref{sec:background}), code listings (\cref{sec:methodology}), figures and tables (\cref{sec:evaluation}), and accessible PDF output (\cref{sec:conclusion}).
 
@@ -236,7 +240,9 @@ Use \texttt{booktabs} (\verb|\toprule|, \verb|\midrule|, and \verb|\bottomrule|)
 \section{Conclusion}
 \label{sec:conclusion}
 
-Summarise your findings, reflect on limitations, and outline future work. Supplementary material that would disrupt the main flow—such as full hyperparameter tables or extended derivations—can be placed in \cref{app:setup}. Before submitting, verify that all figures have meaningful \texttt{alt} text, all references compile cleanly without \texttt{?} placeholders, and the generated PDF passes any department formatting checks.
+Summarise your findings, reflect on limitations, and outline future work.
+
+Supplementary material that would disrupt the main flow—such as full hyperparameter tables or extended derivations—can be placed in \cref{app:setup}. Before submitting, verify that all figures have meaningful \texttt{alt} text, all references compile cleanly without \texttt{?} placeholders, and the generated PDF passes any department formatting checks.
 
 %-------------------------------------------------------------------------------
 % REFERENCES

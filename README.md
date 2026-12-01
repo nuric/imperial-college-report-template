@@ -1,4 +1,4 @@
-# Imperial College Project Report Template
+# Imperial College London Project Report Template
 
 [![Compile LaTeX](https://github.com/nuric/vscode-latex-docker-template/actions/workflows/compile-latex.yml/badge.svg)](https://github.com/nuric/vscode-latex-docker-template/actions/workflows/compile-latex.yml)
 
